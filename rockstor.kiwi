@@ -288,6 +288,7 @@
         <package name="opensuse-migration-tool"/>
         <package name="parted"/>
         <package name="patterns-base-base"/>
+        <package name="patterns-cockpit"/>
         <package name="pesign"/>
         <package name="rpcbind"/>
         <package name="shim" arch="x86_64"/>

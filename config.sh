@@ -59,6 +59,7 @@ baseInsertService grub_config
 baseInsertService dracut_hostonly
 baseInsertService jeos-firstboot
 baseInsertService NetworkManager
+baseInsertService cockpit.socket
 
 #======================================
 # Setup default target, multi-user
