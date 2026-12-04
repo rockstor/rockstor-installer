@@ -37,6 +37,9 @@ Our current pre-built installers are built using the following profiles (see: [D
 - **Leap16.0.x86_64**
 - **Leap16.0.RaspberryPi4**
 - **Leap16.0.ARM64EFI**
+- **Leap16.1.x86_64**
+- **Leap16.1.RaspberryPi4**
+- **Leap16.1.ARM64EFI**
 - **Slowroll.x86_64**
 - **Tumbleweed.x86_64**
 - **Tumbleweed.RaspberryPi4**
