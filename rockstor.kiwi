@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- We are an OEM image for install media CD/DVD or flash disk -->
-<!-- Schema doc available at: -->
+<!-- Schema docs available at: -->
 <!-- https://osinside.github.io/kiwi/image_description.html -->
 <!-- For reference see: -->
 <!-- https://en.opensuse.org/Portal:JeOS -->
 <!-- https://documentation.suse.com/kiwi/9/single-html/kiwi/index.html -->
-<!-- https://build.opensuse.org/package/show/openSUSE:Leap:15.6/kiwi-templates-Minimal -->
-<!-- https://build.opensuse.org/package/show/openSUSE:Leap:16.0:Images/JeOS -->
-<!-- Package sources for project openSUSE:Leap:16.0 onwards are now managed through scm. -->
-<!-- https://src.opensuse.org/openSUSE/Leap-Images#leap-16.0 -->
-<!-- OBS-Profiles: @BUILD_FLAVOR@ -->
+<!-- https://build.opensuse.org/project/show/openSUSE:Leap:16.1:Images -->
+<!-- https://src.opensuse.org/openSUSE/Leap-Images -->
 <image schemaversion="8.3" name="Rockstor-NAS">
     <description type="system">
         <author>The Rockstor Project</author>
@@ -25,13 +21,16 @@
         <profile name="Leap16.0.x86_64" description="Rockstor built on openSUSE Leap 16.0 x86_64" arch="x86_64"/>
         <profile name="Leap16.0.RaspberryPi4" description="Rockstor built on openSUSE Leap 16.0 Raspberry_Pi" arch="aarch64"/>
         <profile name="Leap16.0.ARM64EFI" description="Rockstor built on openSUSE Leap 16.0 ARM64 EFI/VM/Ten64" arch="aarch64"/>
+        <profile name="Leap16.1.x86_64" description="Rockstor built on openSUSE Leap 16.1 x86_64" arch="x86_64"/>
+        <profile name="Leap16.1.RaspberryPi4" description="Rockstor built on openSUSE Leap 16.1 Raspberry_Pi" arch="aarch64"/>
+        <profile name="Leap16.1.ARM64EFI" description="Rockstor built on openSUSE Leap 16.1 ARM64 EFI/VM/Ten64" arch="aarch64"/>
         <profile name="Slowroll.x86_64" description="Rockstor built on openSUSE Slowroll x86_64" arch="x86_64"/>
         <profile name="Tumbleweed.x86_64" description="Rockstor built on openSUSE Tumbleweed x86_64" arch="x86_64"/>
         <profile name="Tumbleweed.RaspberryPi4" description="Rockstor built on openSUSE Tumbleweed Raspberry_Pi" arch="aarch64"/>
         <profile name="Tumbleweed.RaspberryPi5" description="Rockstor built on openSUSE Tumbleweed Raspberry_Pi5" arch="aarch64"/>
         <profile name="Tumbleweed.ARM64EFI" description="Rockstor built on openSUSE Tumbleweed ARM64 EFI/VM/Ten64" arch="aarch64"/>
     </profiles>
-    <preferences profiles="Leap16.0.x86_64,Slowroll.x86_64,Tumbleweed.x86_64">
+    <preferences profiles="Leap16.0.x86_64,Leap16.1.x86_64,Slowroll.x86_64,Tumbleweed.x86_64">
         <version>5.5.5-0</version>
         <packagemanager>zypper</packagemanager>
         <locale>en_GB</locale>
@@ -76,7 +75,7 @@
             </oemconfig>
         </type>
     </preferences>
-    <preferences profiles="Leap16.0.RaspberryPi4,Tumbleweed.RaspberryPi4,Tumbleweed.RaspberryPi5">
+    <preferences profiles="Leap16.0.RaspberryPi4,Leap16.1.RaspberryPi4,Tumbleweed.RaspberryPi4,Tumbleweed.RaspberryPi5">
         <version>5.5.5-0</version>
         <packagemanager>zypper</packagemanager>
         <locale>en_GB</locale>
@@ -108,7 +107,7 @@
             </oemconfig>
         </type>
     </preferences>
-    <preferences profiles="Leap16.0.ARM64EFI,Tumbleweed.ARM64EFI">
+    <preferences profiles="Leap16.0.ARM64EFI,Leap16.1.ARM64EFI,Tumbleweed.ARM64EFI">
         <version>5.5.5-0</version>
         <packagemanager>zypper</packagemanager>
         <locale>en_GB</locale>
@@ -154,6 +153,12 @@
     <repository type="rpm-md" alias="repo-oss" imageinclude="true" profiles="Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI">
         <source path="https://cdn.opensuse.org/distribution/leap/16.0/repo/oss/aarch64/"/>
     </repository>
+    <repository type="rpm-md" alias="repo-oss" imageinclude="true" profiles="Leap16.1.x86_64">
+        <source path="https://cdn.opensuse.org/distribution/leap/16.1/repo/oss/x86_64/"/>
+    </repository>
+    <repository type="rpm-md" alias="repo-oss" imageinclude="true" profiles="Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI">
+        <source path="https://cdn.opensuse.org/distribution/leap/16.1/repo/oss/aarch64/"/>
+    </repository>
     <repository type="rpm-md" alias="repo-oss" imageinclude="true" profiles="Slowroll.x86_64">
         <source path="https://cdn.opensuse.org/slowroll/repo/oss"/>
     </repository>
@@ -180,6 +185,9 @@
     <repository type="rpm-md" alias="repo-openh264" imageinclude="true" profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI">
         <source path="http://codecs.opensuse.org/openh264/openSUSE_Leap_16"/>
     </repository>
+    <repository type="rpm-md" alias="repo-openh264" imageinclude="true" profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI">
+        <source path="http://codecs.opensuse.org/openh264/openSUSE_Leap_16"/>
+    </repository>
     <repository type="rpm-md" alias="repo-openh264" imageinclude="true" profiles="Slowroll.x86_64,Tumbleweed.x86_64,Tumbleweed.RaspberryPi4,Tumbleweed.RaspberryPi5,Tumbleweed.ARM64EFI">
         <source path="http://codecs.opensuse.org/openh264/openSUSE_Tumbleweed"/>
     </repository>
@@ -193,6 +201,9 @@
     <repository type="rpm-md" alias="Rockstor-Testing" profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI">
         <source path="http://updates.rockstor.com:8999/rockstor-testing/leap/16.0/"/>
     </repository>
+    <repository type="rpm-md" alias="Rockstor-Testing" profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI">
+        <source path="http://updates.rockstor.com:8999/rockstor-testing/leap/16.1/"/>
+    </repository>
     <repository type="rpm-md" alias="Rockstor-Testing" profiles="Slowroll.x86_64,Tumbleweed.x86_64,Tumbleweed.RaspberryPi4,Tumbleweed.RaspberryPi5,Tumbleweed.ARM64EFI">
         <source path="http://updates.rockstor.com:8999/rockstor-testing/tumbleweed/"/>
     </repository>
@@ -202,6 +213,9 @@
     <!-- https://build.opensuse.org/package/show/home:rockstor:branches:Base:System/systemd-presets-branding-rockstor -->
     <repository type="rpm-md" alias="home_rockstor_branches_Base_System" priority="97" imageinclude="true" profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI">
         <source path="https://download.opensuse.org/repositories/home:/rockstor:/branches:/Base:/System/16.0/"/>
+    </repository>
+    <repository type="rpm-md" alias="home_rockstor_branches_Base_System" priority="97" imageinclude="true" profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI">
+        <source path="https://download.opensuse.org/repositories/home:/rockstor:/branches:/Base:/System/16.1/"/>
     </repository>
     <repository type="rpm-md" alias="home_rockstor_branches_Base_System" priority="97" imageinclude="true" profiles="Slowroll.x86_64">
         <source path="https://download.opensuse.org/repositories/home:/rockstor:/branches:/Base:/System/openSUSE_Slowroll/"/>
@@ -218,21 +232,21 @@
     <!-- Kernel HEAD Backports -->
     <!-- https://build.opensuse.org/repositories/Kernel:HEAD:Backport -->
     <!--    <repository type="rpm-md" alias="Kernel_HEAD_Backport" imageinclude="true" -->
-    <!--                profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI"> -->
+    <!--                profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI"> -->
     <!--        <source path="https://download.opensuse.org/repositories/Kernel:/HEAD:/Backport/standard/"/> -->
     <!--    </repository> -->
     <!-- Kernel Stable Backports -->
     <!-- https://build.opensuse.org/project/show/Kernel:stable:Backport -->
     <!-- See also: https://rockstor.com/docs/howtos/stable_kernel_backport.html  -->
     <!--    <repository type="rpm-md" alias="Kernel_stable_Backport" imageinclude="true" -->
-    <!--                profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI"> -->
+    <!--                profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI"> -->
     <!--        <source path="https://download.opensuse.org/repositories/Kernel:/stable:/Backport/standard/"/> -->
     <!--    </repository>-->
     <!-- btrfs-progs backport via filesystems repo -->
     <!-- https://build.opensuse.org/project/show/filesystems -->
     <!--    <repository type="rpm-md" alias="filesystems" imageinclude="true" -->
-    <!--                profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI"> -->
-    <!--        <source path="https://download.opensuse.org/repositories/filesystems/16.0/"/> -->
+    <!--                profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI"> -->
+    <!--        <source path="https://download.opensuse.org/repositories/filesystems/16.1/"/> -->
     <!--    </repository> -->
     <packages type="image">
         <package name="acl"/>
@@ -324,14 +338,14 @@
         <package name="policycoreutils-python-utils"/>  <!-- 59 pkg 70.4 MB - semanage plus bloat -->
         <package name="selinux-autorelabel"/>  <!-- 1 pkg 28 KB early boot relabelling -->
     </packages>
-    <packages type="image" profiles="Leap16.0.RaspberryPi4,Tumbleweed.RaspberryPi4,Tumbleweed.RaspberryPi5">
+    <packages type="image" profiles="Leap16.0.RaspberryPi4,Leap16.1.RaspberryPi4,Tumbleweed.RaspberryPi4,Tumbleweed.RaspberryPi5">
         <package name="raspberrypi-eeprom" arch="aarch64"/>
         <package name="raspberrypi-firmware" arch="aarch64"/>
         <package name="raspberrypi-firmware-config" arch="aarch64"/>
         <package name="raspberrypi-firmware-dt" arch="aarch64"/>
         <package name="u-boot-rpiarm64" arch="aarch64"/>
     </packages>
-    <packages type="image" profiles="Leap16.0.RaspberryPi4,Tumbleweed.RaspberryPi4">
+    <packages type="image" profiles="Leap16.0.RaspberryPi4,Leap16.1.RaspberryPi4,Tumbleweed.RaspberryPi4">
         <!-- For WiFi: -->
         <package name="bcm43xx-firmware"/>
     </packages>
@@ -358,6 +372,9 @@
         <package name="openSUSE-release"/>  <!-- /etc/os-release etc -->
     </packages>
     <packages type="bootstrap" profiles="Leap16.0.x86_64,Leap16.0.RaspberryPi4,Leap16.0.ARM64EFI">
+        <package name="Leap-release"/>  <!-- /etc/os-release etc -->
+    </packages>
+    <packages type="bootstrap" profiles="Leap16.1.x86_64,Leap16.1.RaspberryPi4,Leap16.1.ARM64EFI">
         <package name="Leap-release"/>  <!-- /etc/os-release etc -->
     </packages>
 </image>
